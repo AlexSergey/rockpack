@@ -1,4 +1,4 @@
-import { listFiles, matchGolden } from '@rockpack/e2e-tools';
+import { listFiles, matchGolden, parsePackOutput } from '@rockpack/e2e-tools';
 import { appendFileSync } from 'node:fs';
 import path from 'node:path';
 
@@ -112,7 +112,7 @@ describe(`generated project quality (${latest ? 'latest' : 'pinned'})`, () => {
           const { code, output } = await npm(project(), ['pack', '--dry-run', '--json']);
 
           expect(code).toBe(0);
-          const [info] = JSON.parse(output.slice(output.indexOf('['))) as { files: { path: string }[] }[];
+          const [info] = parsePackOutput(output);
           const files = (info?.files ?? [])
             .map((file) => file.path)
             .sort()
