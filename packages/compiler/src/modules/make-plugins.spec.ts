@@ -357,6 +357,16 @@ describe('makePlugins', () => {
       });
     });
 
+    it.each<[string, string]>([
+      ['my.app/template', 'template.html'],
+      ['my.app/page.ejs', 'page.html'],
+      ['./public/app.html', 'app.html'],
+    ])('names the page after the template %s', async (template, filename) => {
+      const page = getPluginOptions((await build({ html: { template } }))['HtmlWebpackPlugin0']);
+
+      expect(page).toMatchObject({ filename, template });
+    });
+
     it('keeps an explicit page filename', async () => {
       const page = getPluginOptions((await build({ html: { filename: 'main.html' } }))['HtmlWebpackPlugin0']);
 
