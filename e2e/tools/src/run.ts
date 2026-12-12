@@ -16,6 +16,11 @@ const ANSI_PATTERN = /\x1B\[[0-9;?]*[A-Z]/gi;
 
 export const stripAnsi = (text: string): string => text.replace(ANSI_PATTERN, '');
 
+// npm 12 prints `npm notice run ...` lines on stderr for every npx call, which the merged output would carry.
+// A log level set in the shell or passed by a suite comes after it and wins.
+const NPM_LOG_LEVEL = 'npm_config_loglevel';
+const QUIET_NPM: NodeJS.ProcessEnv = { [NPM_LOG_LEVEL]: 'warn' };
+
 // Runs a command to completion and returns its exit code with stdout and stderr merged and stripped of ANSI codes.
 export const run = (
   command: string,
@@ -23,7 +28,11 @@ export const run = (
   { cwd, env, timeout = 120_000 }: RunOptions,
 ): Promise<RunResult> =>
   new Promise((resolve, reject) => {
-    const child = spawn(command, args, { cwd, env: { ...process.env, ...env }, stdio: ['ignore', 'pipe', 'pipe'] });
+    const child = spawn(command, args, {
+      cwd,
+      env: { ...QUIET_NPM, ...process.env, ...env },
+      stdio: ['ignore', 'pipe', 'pipe'],
+    });
     let output = '';
     const onData = (chunk: Buffer): void => {
       output += chunk.toString();
@@ -52,7 +61,7 @@ export const start = (command: string, args: readonly string[], { cwd, env }: Ru
   const child = spawn(command, args, {
     cwd,
     detached: true,
-    env: { ...process.env, ...env },
+    env: { ...QUIET_NPM, ...process.env, ...env },
     stdio: ['ignore', 'pipe', 'pipe'],
   });
   let output = '';
