@@ -1,6 +1,6 @@
 # Changelog
 
-## [Unreleased]
+## [9.2.0]
 
 ### Added
 - `@rockpack/codestyle`: React projects get the `recommended` rules of `eslint-plugin-react-a11y` 3.0.10, replacing the planned `eslint-plugin-jsx-a11y` rules (#96), which do not support ESLint 10. Rule names match jsx-a11y under the `react-a11y/` prefix, so existing projects may get new findings
