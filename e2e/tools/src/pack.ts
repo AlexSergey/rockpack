@@ -1,6 +1,7 @@
 import { mkdirSync, rmSync } from 'node:fs';
 import path from 'node:path';
 
+import { parsePackOutput } from './pack-output.js';
 import { repoRoot } from './paths.js';
 import { run } from './run.js';
 
@@ -19,7 +20,7 @@ export const packPackages = async (outDir = path.join(repoRoot, 'e2e/.tarballs')
     if (code !== 0) {
       throw new Error(`npm pack failed for ${name}\n${output}`);
     }
-    const [info] = JSON.parse(output.slice(output.indexOf('['))) as { filename: string }[];
+    const [info] = parsePackOutput(output);
     if (!info) {
       throw new Error(`npm pack printed no result for ${name}`);
     }

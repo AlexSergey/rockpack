@@ -3,6 +3,7 @@ export { launchBrowser } from './browser.js';
 export type { GoldenResult } from './files.js';
 export { listFiles, matchGolden } from './files.js';
 export { pinToLockfile, readLockedVersions } from './lockfile.js';
+export { parsePackOutput } from './pack-output.js';
 export { packPackages, PUBLISHED_PACKAGES, useTarballs } from './pack.js';
 export { repoRoot, starterBin } from './paths.js';
 export type { StaticServer } from './ports.js';
