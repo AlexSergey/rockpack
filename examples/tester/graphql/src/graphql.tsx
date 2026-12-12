@@ -1,9 +1,10 @@
 import type { AxiosInstance, AxiosRequestConfig } from 'axios';
 import type { ReactNode } from 'react';
+import type React from 'react';
 
 import axios from 'axios';
 import MockAdapter from 'axios-mock-adapter';
-import React, { createContext, isValidElement, useContext, useState } from 'react';
+import { createContext, isValidElement, useContext, useState } from 'react';
 
 type GraphqlClient = {
   axios: AxiosInstance;

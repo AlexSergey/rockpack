@@ -1,5 +1,6 @@
+import type React from 'react';
+
 import { Button, Calendar, DatePicker } from 'antd';
-import React from 'react';
 import { createRoot } from 'react-dom/client';
 
 const App: React.FC = () => (

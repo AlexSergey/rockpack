@@ -1,7 +1,6 @@
 import type { RenderResult } from '@testing-library/react';
 
 import { fireEvent, render, screen } from '@testing-library/react';
-import React from 'react';
 import '@testing-library/jest-dom';
 
 import { App } from './app';

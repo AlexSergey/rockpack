@@ -1,4 +1,6 @@
-import React, { useEffect, useState } from 'react';
+import type React from 'react';
+
+import { useEffect, useState } from 'react';
 
 import { useGraphql } from './graphql';
 import { BOOK_READ, GET_BOOK, GET_BOOKS } from './query.gql';

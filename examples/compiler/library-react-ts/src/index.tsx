@@ -1,4 +1,6 @@
-import React, { Component } from 'react';
+import type React from 'react';
+
+import { Component } from 'react';
 
 type ClockState = {
   color: string;

@@ -7,6 +7,13 @@
 - `@rockpack/compiler`: `env: { runtime: true }` makes a backend bundle (`backendCompiler`, the backend of `isomorphicCompiler`) read its environment when the server starts; `.env` and `.env.defaults` then only give the default values. Without the option they are inlined as before
 - `@rockpack/starter`: `--pnpm` creates the project with pnpm when it is installed (npm otherwise, with a warning), and `--yarn` together with `--pnpm` exits with an error; a pnpm project gets a `pnpm-workspace.yaml` that allows the install scripts of `@parcel/watcher` and `simple-git-hooks` and hoists the `eslint`, `prettier`, `stylelint` and `commitlint` binaries the scripts and git hooks call
 
+### Changed
+- Dependencies updated to their latest versions (TypeScript stays on 6, `@types/node` on 24), among them webpack 5.113, webpack-dev-server 6.2, Babel 8.1.7, ESLint 10.17, typescript-eslint 8.75 and Sass 1.109
+- `@rockpack/codestyle`: typescript-eslint 8.75 takes the automatic JSX runtime into account, so `import React from 'react'` is reported when only its types are used (`consistent-type-imports`, fixed with `--fix`) or when it is not used at all (`no-unused-vars`)
+- `@rockpack/compiler`: `dotenv-webpack` 10 and `glob` 15
+- `@rockpack/tester`: `jest-html-reporters` 4 with a new, smaller HTML report
+- `@rockpack/starter`: `@inquirer/confirm` 7 and `@inquirer/select` 6; generated projects get `@testing-library/jest-dom` 8
+
 ### Fixed
 - `@rockpack/compiler`: the HTML page filename comes from the template name on Windows when the template path uses `/`, instead of the whole path (`./public/app.ejs` gave `./public/app.html`)
 - `@rockpack/compiler`: the source and declaration builds find the source files on Windows, where the backslashes of the absolute source path were read as glob escapes and `tsc` failed with `TS6053: File '.../node_modules/.cache/rockpack/tsc/src/...' not found`

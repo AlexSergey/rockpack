@@ -188,7 +188,7 @@
       "devDependencies": [
         {
           "name": "@testing-library/jest-dom",
-          "version": "7"
+          "version": "8"
         },
         {
           "name": "@testing-library/react",

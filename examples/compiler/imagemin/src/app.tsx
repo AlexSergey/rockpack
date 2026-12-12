@@ -1,4 +1,4 @@
-import React from 'react';
+import type React from 'react';
 
 import gif from './gif-test.gif';
 import './App.css';

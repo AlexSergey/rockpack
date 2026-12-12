@@ -12,10 +12,10 @@
     "lint": "tsc --noEmit"
   },
   "dependencies": {
-    "@babel/core": "8.1.2",
-    "@babel/plugin-transform-modules-commonjs": "8.1.2",
-    "@babel/preset-env": "8.0.7",
-    "@babel/preset-typescript": "8.0.7",
+    "@babel/core": "8.1.7",
+    "@babel/plugin-transform-modules-commonjs": "8.1.5",
+    "@babel/preset-env": "8.1.5",
+    "@babel/preset-typescript": "8.1.5",
     "@rockpack/babel": "9.1.0",
     "babel-plugin-transform-import-meta": "3.1.0"
   },

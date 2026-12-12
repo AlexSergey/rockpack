@@ -41,7 +41,7 @@
     "@rockpack/compiler": "<rockpack>",
     "@rockpack/tester": "<rockpack>",
     "@rockpack/tsconfig": "<rockpack>",
-    "@testing-library/jest-dom": "7",
+    "@testing-library/jest-dom": "8",
     "@testing-library/react": "16",
     "@types/jest": "30",
     "@types/node": "24",

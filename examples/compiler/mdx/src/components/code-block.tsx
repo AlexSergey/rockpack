@@ -1,8 +1,8 @@
 import type { RenderProps } from 'prism-react-renderer';
 import type { ReactNode } from 'react';
+import type React from 'react';
 
 import { Highlight } from 'prism-react-renderer';
-import React from 'react';
 import { LiveEditor, LiveError, LivePreview, LiveProvider } from 'react-live';
 
 type CodeBlockProps = {
