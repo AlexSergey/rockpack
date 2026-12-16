@@ -42,6 +42,32 @@ describe('run', () => {
       expect(result.output).toContain('err');
     });
 
+    it('runs npm and npx quietly unless the shell or the suite sets a log level', async () => {
+      const key = 'npm_config_loglevel';
+      const script = `console.log(process.env.${key})`;
+      const shellLevel = process.env[key];
+
+      try {
+        delete process.env[key];
+        expect((await run(node, ['-e', script], { cwd: tmpdir() })).output).toBe('warn\n');
+        expect((await run(node, ['-e', script], { cwd: tmpdir(), env: { [key]: 'info' } })).output).toBe('info\n');
+
+        const child = start(node, ['-e', `${script}; setTimeout(() => {}, 10000)`], { cwd: tmpdir() });
+        await child.waitForOutput(/\n/);
+        expect(child.output()).toBe('warn\n');
+        await child.stop();
+
+        process.env[key] = 'silly';
+        expect((await run(node, ['-e', script], { cwd: tmpdir() })).output).toBe('silly\n');
+      } finally {
+        if (shellLevel === undefined) {
+          delete process.env[key];
+        } else {
+          process.env[key] = shellLevel;
+        }
+      }
+    });
+
     it('waits for output and stops the whole process group', async () => {
       const script = `
         const { spawn } = require('node:child_process');
