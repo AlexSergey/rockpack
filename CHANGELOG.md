@@ -1,5 +1,10 @@
 # Changelog
 
+## [Unreleased]
+
+### Fixed
+- `@rockpack/starter`: `--folder` is read as a string, so a folder name that looks like a number (`--folder=2024`) is accepted and kept as typed instead of exiting with `Invalid value "2024" for --folder`
+
 ## [9.2.0]
 
 ### Added
