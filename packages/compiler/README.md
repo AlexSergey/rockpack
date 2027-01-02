@@ -267,7 +267,7 @@ In development:
     ${isProduction ? '' : '<script src="/dev-server.js"></script>'}
   `);
   ```
-- After a change the page reloads once the restarted server answers, not before. The live reload server takes the first free port from 35729; both bundles get it as `process.env.LIVE_RELOAD_PORT`, and the client loads `livereload.js` from the host name of the page.
+- After a change the page reloads once the restarted server answers, not before. The live reload server takes the first free port from 35729; both bundles get it as `process.env.LIVE_RELOAD_PORT`, and the client loads `livereload.js` from the host name of the page. Live reload works only on pages served over HTTP; on an HTTPS page the client skips injecting `livereload.js` and logs a warning in the browser console.
 - The styles are extracted in both modes to `css/styles.css` in the frontend `dist` folder, or to the `.css` path of the `styles` option; link that file from your HTML.
 - `process.env.ROOT_DIRNAME` in the backend is the project root.
 

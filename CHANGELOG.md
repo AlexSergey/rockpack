@@ -3,6 +3,7 @@
 ## [Unreleased]
 
 ### Fixed
+- `@rockpack/compiler`: SSR live reload skips injecting the HTTP `livereload.js` script on HTTPS pages and logs a console warning instead of triggering a silent mixed-content block; the HTTP-only limitation is documented in the compiler README
 - `@rockpack/starter`: `--folder` is read as a string, so a folder name that looks like a number (`--folder=2024`) is accepted and kept as typed instead of exiting with `Invalid value "2024" for --folder`
 
 ## [9.2.0]
