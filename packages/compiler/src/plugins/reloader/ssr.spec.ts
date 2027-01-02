@@ -22,6 +22,7 @@ describe('ssr live reload client', () => {
   const originalPort = process.env['LIVE_RELOAD_PORT'];
   // jsdom has no fetch
   const fetchMock = jest.fn<Promise<unknown>, [string, RequestInit]>();
+  let warnSpy: jest.SpyInstance;
 
   beforeEach(() => {
     document.head.innerHTML = '';
@@ -29,10 +30,12 @@ describe('ssr live reload client', () => {
     delete (window as unknown as Record<string, unknown>)['LiveReloadPluginRockpackSsr'];
     fetchMock.mockReset();
     globalThis.fetch = fetchMock as unknown as typeof fetch;
+    warnSpy = jest.spyOn(console, 'warn').mockImplementation(() => {});
   });
 
   afterEach(() => {
     jest.useRealTimers();
+    jest.restoreAllMocks();
     delete (globalThis as { fetch?: typeof fetch }).fetch;
     if (originalPort === undefined) {
       delete process.env['LIVE_RELOAD_PORT'];
@@ -47,6 +50,12 @@ describe('ssr live reload client', () => {
       loadReloader();
 
       expect(getScripts()).toHaveLength(1);
+    });
+
+    it('does not warn on an HTTP page', () => {
+      loadReloader();
+
+      expect(warnSpy).not.toHaveBeenCalled();
     });
 
     it('leaves the reload of a changed file to livereload', () => {

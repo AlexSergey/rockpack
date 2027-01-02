@@ -38,13 +38,19 @@ export class RockpackSsrReload {
 }
 
 if (typeof window !== 'undefined' && !document.getElementById('rockpack-livereload')) {
-  (window as unknown as Record<string, unknown>)['LiveReloadPluginRockpackSsr'] = RockpackSsrReload;
+  if (window.location.protocol === 'https:') {
+    console.warn(
+      '[rockpack] SSR live reload is disabled on HTTPS pages because the live reload server only supports HTTP.',
+    );
+  } else {
+    (window as unknown as Record<string, unknown>)['LiveReloadPluginRockpackSsr'] = RockpackSsrReload;
 
-  const script = document.createElement('script');
-  script.id = 'rockpack-livereload';
-  script.type = 'text/javascript';
-  // The live reload server runs next to the page's server, which may be opened by another host name or address.
-  script.src = `http://${window.location.hostname}:${process.env['LIVE_RELOAD_PORT']}/livereload.js`;
+    const script = document.createElement('script');
+    script.id = 'rockpack-livereload';
+    script.type = 'text/javascript';
+    // The live reload server runs next to the page's server, which may be opened by another host name or address.
+    script.src = `http://${window.location.hostname}:${process.env['LIVE_RELOAD_PORT']}/livereload.js`;
 
-  document.getElementsByTagName('head')[0]?.appendChild(script);
+    document.getElementsByTagName('head')[0]?.appendChild(script);
+  }
 }
