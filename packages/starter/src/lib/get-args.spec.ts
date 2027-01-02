@@ -25,7 +25,7 @@ describe('getArgs', () => {
     });
 
     it('drops a non-string folder', () => {
-      setArgv({ folder: 42 });
+      setArgv({ folder: ['a', 'b'] });
 
       expect(getArgs()).not.toHaveProperty('folder');
     });
@@ -75,14 +75,18 @@ describe('getArgs', () => {
       expect(validateArgs()).toEqual(['Use --yarn or --pnpm, not both.']);
     });
 
-    it.each([true, '', 42])('reports an invalid --folder value of %p', (folder) => {
+    it.each([
+      ['', ''],
+      [false, 'false'],
+      [['a', 'b'], '["a","b"]'],
+    ])('reports an invalid --folder value of %p', (folder, printed) => {
       setArgv({ folder });
 
-      expect(validateArgs()).toEqual([`Invalid value "${String(folder)}" for --folder. Provide a non-empty path.`]);
+      expect(validateArgs()).toEqual([`Invalid value "${printed}" for --folder. Provide a non-empty path.`]);
     });
 
     it('reports every invalid flag', () => {
-      setArgv({ folder: true, offline: 'later', tests: 'maybe', type: 'desktop' });
+      setArgv({ folder: '', offline: 'later', tests: 'maybe', type: 'desktop' });
 
       expect(validateArgs()).toHaveLength(4);
     });
